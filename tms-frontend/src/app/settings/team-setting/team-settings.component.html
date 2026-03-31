@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-md-10">
+
+    <h5 class="mb-3">Team Settings</h5>
+
+    <div *ngIf="loading()" class="text-muted">
+      Loading teams…
+    </div>
+
+    <div *ngIf="error()" class="alert alert-danger">
+      {{ error() }}
+    </div>
+
+    <div *ngIf="!loading() && teams().length === 0" class="text-muted">
+      No teams available.
+    </div>
+
+    <div class="list-group" *ngIf="teams().length">
+
+      <div
+        class="list-group-item d-flex justify-content-between align-items-center"
+        *ngFor="let team of teams()"
+      >
+        <div>
+          <h6 class="mb-1">{{ team.name }}</h6>
+          <small class="text-muted">
+            {{ team.description || 'No description' }}
+          </small>
+        </div>
+
+        <div class="d-flex gap-2" *ngIf="canManage()">
+
+          <!-- Reuse existing admin/team pages -->
+          <a
+            class="btn btn-sm btn-outline-primary"
+            [routerLink]="['/admin/teams', team.id]"
+          >
+            Edit
+          </a>
+
+          <button
+            class="btn btn-sm btn-outline-danger"
+            (click)="deleteTeam(team.id)"
+          >
+            Delete
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

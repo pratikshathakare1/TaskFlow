@@ -1,0 +1,133 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+          <h1 class="h5 fw-bold mb-3">New Task</h1>
+          <p class="text-muted mb-4">
+            Create a task with a title and due date. Description is optional.
+          </p>
+
+          <!-- Server error -->
+          <div *ngIf="serverError()" class="alert alert-danger">
+            {{ serverError() }}
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="submit()">
+
+            <!-- ================= TITLE ================= -->
+            <div class="mb-3">
+              <label class="form-label">
+                Title <span class="text-danger">*</span>
+              </label>
+              <input
+                class="form-control"
+                formControlName="title"
+                placeholder="e.g. Draft project plan"
+              />
+              <div class="text-danger small"
+                   *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
+                Title is required.
+              </div>
+            </div>
+
+            <!-- ================= DESCRIPTION ================= -->
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea
+                class="form-control"
+                rows="3"
+                formControlName="description"
+                placeholder="Optional details...">
+              </textarea>
+            </div>
+
+            <!-- ================= DUE DATE ================= -->
+            <div class="mb-3">
+              <label class="form-label">
+                Due Date <span class="text-danger">*</span>
+              </label>
+              <input
+                type="date"
+                class="form-control"
+                formControlName="dueDate"
+              />
+              <div class="text-danger small"
+                   *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('required')">
+                Due date is required.
+              </div>
+            </div>
+
+            <!-- ================= PRIORITY ================= -->
+            <div class="mb-3">
+              <label class="form-label">Priority</label>
+              <select class="form-select" formControlName="priority">
+                <option [ngValue]="TaskPriority.HIGH">High</option>
+                <option [ngValue]="TaskPriority.MEDIUM">Medium</option>
+                <option [ngValue]="TaskPriority.LOW">Low</option>
+              </select>
+            </div>
+
+            <!-- ================= ATTACHMENTS (NEW) ================= -->
+            <div class="mb-3">
+              <label class="form-label">
+                Attachments <span class="text-muted">(max 5)</span>
+              </label>
+
+              <input
+                type="file"
+                multiple
+                class="form-control"
+                (change)="onFilesSelected($event)"
+                [disabled]="selectedFiles.length >= MAX_FILES"
+              />
+
+              <!-- Selected files -->
+              <div class="mt-2">
+                <span
+                  *ngFor="let file of selectedFiles; let i = index"
+                  class="badge bg-light text-dark me-2 mb-1"
+                >
+                  {{ file.name }}
+                  <button
+                    type="button"
+                    class="btn-close btn-close-sm ms-1"
+                    aria-label="Remove"
+                    (click)="removeSelectedFile(i)">
+                  </button>
+                </span>
+              </div>
+
+              <div class="form-text text-muted">
+                Supported: images, PDFs, documents
+              </div>
+            </div>
+
+            <!-- ================= ACTIONS ================= -->
+            <div class="d-flex gap-2">
+              <button
+                [disabled]="submitting() || form.invalid"
+                type="submit"
+                class="btn btn-primary"
+              >
+                {{ submitting() ? 'Saving...' : 'Create Task' }}
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="cancel()"
+                [disabled]="submitting()"
+              >
+                Cancel
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+:root {
+  --tf-navy: #0f172a;
+  --tf-blue: #2563eb;
+  --tf-blue-200: #bfdbfe;
+  --tf-bg: #f8fafc;
+  --tf-border: #e5e7eb;
+}
+
+
+.tf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--tf-navy);
+  color: #fff;
+}
+
+.tf-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.tf-logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #60a5fa;
+  display: inline-block;
+}
+
+.tf-brand {
+  font-size: 16px;
+}
+
+.tf-nav__tabs {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.tf-nav__tabs a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.tf-nav__tabs a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+}
+
+.tf-nav__tabs a.active {
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+}
+
+.tf-nav__user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-pill {
+  background: #334155;
+  color: #e2e8f0;
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1e293b;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.tf-page {
+  background: var(--tf-bg);
+  min-height: calc(100vh - 52px);
+}

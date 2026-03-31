@@ -1,0 +1,152 @@
+<div class="admin-container">
+
+  <h2 class="title">Admin Panel — User Management</h2>
+  <p class="subtitle">Full system control. Only Admins can access this page.</p>
+
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <button type="button" class="btn btn-outline-secondary" routerLink="/admin/teams/new">
+      + Create Team
+    </button>
+    <button type="button" class="btn btn-outline-primary" routerLink="/admin/teams">
+      See Teams
+    </button>
+    <button type="button" class="btn btn-primary ms-auto" routerLink="/dashboard">
+      Open Task Dashboard
+    </button>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error()" class="alert alert-danger mb-3">{{ error() }}</div>
+
+  <!-- Stats strip -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total Users</div>
+      <div class="stat-value">{{ stats().total }}</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Admins</div>
+      <div class="stat-value">{{ stats().admins }}</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-label">Managers</div>
+      <div class="stat-value">{{ stats().managers }}</div>
+    </div>
+    <div class="stat-card grey">
+      <div class="stat-label">Deactivated</div>
+      <div class="stat-value">{{ stats().deactivated }}</div>
+    </div>
+  </div>
+
+  <!-- Search + Role filters -->
+  <div class="filters">
+    <input
+      class="search-box"
+      placeholder="Search users..."
+      (input)="query.set(($any($event.target)).value)"
+    />
+
+    <div class="role-filters" [class.loading]="loading()">
+      <!-- Role chips (programmatic & eager fetch) -->
+      <button type="button" class="filter-btn"
+              [class.active]="(filterRole()||'') === ''"
+              (click)="applyRole('')">All</button>
+
+      <button type="button" class="filter-btn"
+              [class.active]="filterRole()==='ADMIN'"
+              (click)="applyRole('ADMIN')">Admin</button>
+
+      <button type="button" class="filter-btn"
+              [class.active]="filterRole()==='MANAGER'"
+              (click)="applyRole('MANAGER')">Manager</button>
+
+      <button type="button" class="filter-btn"
+              [class.active]="filterRole()==='MEMBER'"
+              (click)="applyRole('MEMBER')">Member</button>
+
+      <button type="button" class="filter-btn"
+              [class.active]="filterRole()==='VIEWER'"
+              (click)="applyRole('VIEWER')">Viewer</button>
+
+      <!-- Status chips (programmatic & eager fetch) -->
+      <button type="button" class="filter-btn"
+              [class.active]="filterStatus()==='active'"
+              (click)="applyStatus('active')">Active</button>
+
+      <button type="button" class="filter-btn"
+              [class.active]="filterStatus()==='inactive'"
+              (click)="applyStatus('inactive')">Inactive</button>
+
+      <button type="button" class="filter-btn"
+              [class.active]="filterStatus()==='all'"
+              (click)="applyStatus('all')">All status</button>
+    </div>
+  </div>
+
+  <!-- User table -->
+  <div class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Teams</th>
+          <th class="center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of filtered(); trackBy: trackById">
+          <td>
+            <div class="user-cell">
+              <div class="avatar">{{ u.fullName[0] }}</div>
+              <span>{{ u.fullName }}</span>
+            </div>
+          </td>
+
+          <td class="email-cell">{{ u.email }}</td>
+
+          <td>
+            <select class="role-select"
+                    [ngModel]="u.role"
+                    (change)="onRoleSelect(u, $event)">
+              <option value="ADMIN">ADMIN</option>
+              <option value="MANAGER">MANAGER</option>
+              <option value="MEMBER">MEMBER</option>
+              <option value="VIEWER">VIEWER</option>
+            </select>
+          </td>
+
+          <td>
+            <span class="status-badge"
+                  [class.active]="u.active"
+                  [class.inactive]="!u.active">
+              {{ u.active ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+
+          <td class="teams-cell">
+            <ng-container *ngIf="u.teams?.length; else noTeams">
+              <span class="badge text-bg-light me-1" *ngFor="let t of u.teams">{{ t }}</span>
+            </ng-container>
+            <ng-template #noTeams>—</ng-template>
+          </td>
+
+          <td class="center actions">
+            <button class="btn blue">Edit</button>
+            <button class="btn yellow" (click)="toggleStatus(u)">
+              {{ u.active ? 'Deactivate' : 'Activate' }}
+            </button>
+            <button class="btn red" (click)="deleteUser(u)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="loading()" class="loading-msg">
+      Loading users...
+    </div>
+  </div>
+</div>

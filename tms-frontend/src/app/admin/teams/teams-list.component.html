@@ -1,0 +1,150 @@
+<div class="container py-3">
+
+  <div class="d-flex align-items-center mb-3">
+    <h2 class="h5 fw-bold mb-0">My Teams</h2>
+    <a class="btn btn-primary ms-auto" routerLink="/admin/teams/new">+ Create Team</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="tf-stats">
+    <div class="tf-stat"><div class="tf-stat__label">My Teams</div><div class="tf-stat__value">{{ myTeamsCount() }}</div></div>
+    <div class="tf-stat"><div class="tf-stat__label">Total Members</div><div class="tf-stat__value">{{ totalMembers() }}</div></div>
+    <div class="tf-stat"><div class="tf-stat__label">Active Tasks</div><div class="tf-stat__value">{{ activeTasks() }}</div></div>
+  </div>
+
+  <div *ngIf="loading()" class="alert alert-info">Loading teams…</div>
+  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+
+  <!-- Team cards -->
+  <div class="row g-3" *ngIf="!loading() && teams().length">
+    <div class="col-xl-4 col-lg-6" *ngFor="let t of teams()">
+      <div class="tf-team">
+        <div class="tf-team__accent"></div>
+
+        <div class="tf-team__head">
+          <h3 class="h6 mb-0">{{ t.name }}</h3>
+          <small class="text-muted">{{ t.members.length }} members</small>
+          <small class="text-muted" *ngIf="t.members.length"><br>Manager: {{ managerName(t) }}</small>
+        </div>
+
+        <div class="tf-team__footer">
+          <div class="left">
+            <button class="btn btn-primary btn-sm" (click)="viewTeamInline(t.id)">View Team</button>
+            <button class="btn btn-outline-secondary btn-sm" (click)="openEdit(t)">Edit</button>
+            <button class="btn btn-outline-danger btn-sm" (click)="deleteTeam(t.id)">Delete</button>
+          </div>
+        </div>
+
+        <!-- INLINE EDIT FORM -->
+        <div class="mt-2 border rounded p-2 bg-light" *ngIf="editingTeamId() === t.id">
+          <div class="mb-2">
+            <label class="form-label small">Name</label>
+            <input class="form-control form-control-sm" [ngModel]="editName()" (ngModelChange)="editName.set($event)" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Description</label>
+            <textarea class="form-control form-control-sm" rows="2" [ngModel]="editDesc()" (ngModelChange)="editDesc.set($event)"></textarea>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label small">Manager</label>
+              <input class="form-control form-control-sm" placeholder="Search email..." (input)="search$.next(($any($event.target)).value)" />
+              <div class="list-group mt-1" *ngIf="results().length">
+                <button class="list-group-item list-group-item-action list-group-item-sm" type="button"
+                        *ngFor="let u of results()" (click)="pickEditManager(u)">
+                  {{ u.fullName }} ({{ u.email }})
+                </button>
+              </div>
+              <div class="small mt-1" *ngIf="editManager">
+                Selected: <span class="badge text-bg-primary">{{ editManager.fullName }} ({{ editManager.email }})</span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Team Lead</label>
+              <input class="form-control form-control-sm" placeholder="Search email..." (input)="search$.next(($any($event.target)).value)" />
+              <div class="list-group mt-1" *ngIf="results().length">
+                <button class="list-group-item list-group-item-action list-group-item-sm" type="button"
+                        *ngFor="let u of results()" (click)="pickEditLead(u)">
+                  {{ u.fullName }} ({{ u.email }})
+                </button>
+              </div>
+              <div class="small mt-1" *ngIf="editLead">
+                Selected: <span class="badge text-bg-secondary">{{ editLead.fullName }} ({{ editLead.email }})</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-success btn-sm" [disabled]="savingEdit()" (click)="saveEdit()">
+              {{ savingEdit() ? 'Saving…' : 'Save' }}
+            </button>
+            <button class="btn btn-outline-secondary btn-sm" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Team Detail + Add Member -->
+  <div *ngIf="selectedTeam() as s" class="tf-detail card shadow-sm mt-3">
+    <div class="card-header bg-white border-0 d-flex align-items-center">
+      <strong>Team Detail — {{ s.name }}</strong>
+
+      <div class="ms-auto d-flex gap-2 align-items-center">
+        <select class="form-select form-select-sm w-auto" [(ngModel)]="addRole">
+          <option value="MANAGER">MANAGER</option>
+          <option value="LEAD">LEAD</option>
+          <option value="MEMBER" selected>MEMBER</option>
+        </select>
+
+        <input class="form-control form-control-sm" placeholder="Add member by email…"
+               (input)="search$.next(($any($event.target)).value)" />
+
+        <div class="dropdown d-inline-block" *ngIf="results().length">
+          <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">Pick</button>
+          <ul class="dropdown-menu">
+            <li *ngFor="let u of results()">
+              <a class="dropdown-item" (click)="addMember(u)">+ {{ u.fullName }} ({{ u.email }})</a>
+            </li>
+          </ul>
+        </div>
+
+        <button class="btn btn-sm btn-success" [disabled]="addingMember()">+ Add</button>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table mb-0 align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th>Member</th><th>Role</th><th>Email</th><th>Tasks Assigned</th><th>Joined</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of s.members">
+              <td>{{ m.fullName }}</td>
+              <td>
+                <span class="role-badge" [class.manager]="m.role==='MANAGER'"
+                                         [class.lead]="m.role==='LEAD'"
+                                         [class.member]="m.role==='MEMBER'">
+                  {{ m.role }}
+                </span>
+              </td>
+              <td>{{ m.email }}</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-danger" (click)="removeMember(m.userId)">Remove</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>

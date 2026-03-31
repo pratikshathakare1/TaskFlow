@@ -1,0 +1,102 @@
+<!-- ================= TIME TRACKER ================= -->
+<div class="tracker-header">
+  <div class="tracker-title">Time Tracker</div>
+
+  <div class="tracker-time">
+    {{ formattedTimer }}
+  </div>
+
+  <div class="tracker-sub">
+    {{ running ? 'Timer is running' : 'Timer is stopped' }}
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-sm w-100"
+    [class.btn-success]="!running"
+    [class.btn-danger]="running"
+    (click)="running ? stopTimer() : startTimer()">
+    {{ running ? 'Stop Timer' : 'Start Timer' }}
+  </button>
+</div>
+
+
+<!-- ================= MANUAL LOG ================= -->
+<div class="mt-3">
+    <h6 class="fw-bold">Log Time Manually</h6>
+    <small class="text-muted">(for time worked outside the timer)</small>
+
+    <div class="row g-2 mt-2">
+        <div class="col-4">
+            <input type="number" min="0" class="form-control" placeholder="Hours" [(ngModel)]="manual.hours">
+        </div>
+
+        <div class="col-4">
+            <input type="number" min="0" class="form-control" placeholder="Minutes" [(ngModel)]="manual.minutes">
+        </div>
+
+        <!-- ✅ REQUIRED date to avoid backend 500 -->
+        <div class="col-4">
+            <input type="date" class="form-control" [(ngModel)]="manual.date" required>
+        </div>
+    </div>
+
+    <textarea class="form-control mt-2" rows="2" placeholder="Note (optional)" [(ngModel)]="manual.note">
+  </textarea>
+
+    <div class="text-end mt-2">
+        <button type="button" class="btn btn-success btn-sm"
+            (click)="$event.preventDefault(); $event.stopPropagation(); logManual()">
+            + Log Entry
+        </button>
+    </div>
+</div>
+
+<!-- ================= TIME LOG ================= -->
+<div class="mt-4 time-log-wrapper">
+    <h6 class="fw-bold">Time Log</h6>
+
+    <!-- Empty state -->
+    <div *ngIf="logs.length === 0" class="text-muted small mt-2">
+        No time logged yet.
+    </div>
+
+    <!-- ✅ Scroll container -->
+    <div class="time-log-scroll" *ngIf="logs.length > 0">
+        <table class="table table-sm mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Logged By</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let log of logs">
+                    <td>
+                        <span class="badge" [class.bg-success]="!log.manual" [class.bg-warning]="log.manual">
+                            {{ log.manual ? 'Manual' : 'Timer' }}
+                        </span>
+                    </td>
+
+                    <td>{{ log.logDate }}</td>
+                    <td>{{ log.durationMinutes }} min</td>
+                    <td>{{ log.loggedByName }}</td>
+                    <td class="text-muted small">
+                        {{ log.note?.length ? log.note : '—' }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- ================= TOTAL ================= -->
+<div class="mt-2 text-end text-muted small">
+    Total Logged:
+    <strong>{{ formattedTotal }}</strong>
+</div>

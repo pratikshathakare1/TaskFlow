@@ -1,0 +1,63 @@
+<div class="row">
+  <div class="col-md-8">
+
+    <h5 class="mb-3">Theme</h5>
+
+    <div class="row g-3">
+
+      <!-- Light -->
+      <div class="col-md-4">
+        <div
+          class="card theme-card"
+          [class.border-primary]="currentTheme() === 'LIGHT'"
+          (click)="selectTheme('LIGHT')"
+        >
+          <div class="card-body text-center">
+            <h6>Light</h6>
+            <p class="text-muted small">
+              Bright background, dark text
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark -->
+      <div class="col-md-4">
+        <div
+          class="card theme-card"
+          [class.border-primary]="currentTheme() === 'DARK'"
+          (click)="selectTheme('DARK')"
+        >
+          <div class="card-body text-center">
+            <h6>Dark</h6>
+            <p class="text-muted small">
+              Dark background, light text
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- System -->
+      <div class="col-md-4">
+        <div
+          class="card theme-card"
+          [class.border-primary]="currentTheme() === 'SYSTEM'"
+          (click)="selectTheme('SYSTEM')"
+        >
+          <div class="card-body text-center">
+            <h6>System</h6>
+            <p class="text-muted small">
+              Follow device preference
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div *ngIf="saving()" class="text-muted mt-2">
+      Saving preference…
+    </div>
+
+  </div>
+</div>

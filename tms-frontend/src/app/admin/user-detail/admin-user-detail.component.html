@@ -1,0 +1,63 @@
+<div class="drawer">
+  <div class="drawer-header">
+    <h3 class="h6 mb-0">User: {{ user.fullName }}</h3>
+  </div>
+
+  <div class="drawer-tabs">
+    <button class="tab" [class.active]="tab()==='profile'" (click)="tab.set('profile')">Profile</button>
+    <button class="tab" [class.active]="tab()==='tasks'"   (click)="tab.set('tasks')">Tasks</button>
+    <button class="tab" [class.active]="tab()==='teams'"   (click)="tab.set('teams')">Teams</button>
+  </div>
+
+  <div class="drawer-body">
+
+    <div *ngIf="tab()==='profile'">
+      <!-- Minimal profile edit or read-only; you already edit in row, so optional -->
+      <p class="text-muted">Role: {{ user.role }}</p>
+      <p class="text-muted">Email: {{ user.email }}</p>
+      <p class="text-muted">Status: {{ user.active ? 'Active' : 'Inactive' }}</p>
+    </div>
+
+    <div *ngIf="tab()==='tasks'">
+      <div class="d-flex gap-2 mb-2">
+        <button class="btn btn-outline-secondary btn-sm" (click)="loadTasks('all')">All</button>
+        <button class="btn btn-outline-secondary btn-sm" (click)="loadTasks('owner')">Owner</button>
+        <button class="btn btn-outline-secondary btn-sm" (click)="loadTasks('assigned')">Assigned</button>
+        <button class="btn btn-primary btn-sm ms-auto" (click)="newTaskForUser()">+ New Task</button>
+      </div>
+
+      <div *ngIf="loading()" class="alert alert-info">Loading tasks...</div>
+      <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+
+      <div class="table-responsive" *ngIf="!loading()">
+        <table class="table table-sm align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Title</th><th>Due</th><th>Status</th><th>Assignee</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let t of tasks()">
+              <td>{{ t.title }}</td>
+              <td>{{ t.dueDate | date:'mediumDate' }}</td>
+              <td>{{ t.status }}</td>
+              <td>{{ t.assigneeName || '—' }}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary" (click)="viewTask(t.id)">View / Edit</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="tasks().length===0" class="text-muted small">No tasks to show.</div>
+      </div>
+    </div>
+
+    <div *ngIf="tab()==='teams'">
+      <!-- Optional: show teams for this user; link to /teams for full management -->
+      <div class="alert alert-secondary">
+        Manage teams from the <a routerLink="/teams">Teams page</a>.
+      </div>
+    </div>
+
+  </div>
+</div>

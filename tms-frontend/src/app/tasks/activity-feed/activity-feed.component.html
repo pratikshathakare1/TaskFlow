@@ -1,0 +1,28 @@
+<!-- <div class="d-flex justify-content-between align-items-center mb-2">
+  <h6 class="mb-0">Activity Feed</h6>
+  <button class="btn btn-sm btn-outline-secondary" (click)="refresh()">
+    Refresh
+  </button>
+</div> -->
+
+<div *ngIf="loading()" class="text-muted small mb-2">Loading…</div>
+<div *ngIf="error()" class="alert alert-danger py-2">{{ error() }}</div>
+
+<div *ngIf="items() as list">
+  <div *ngIf="list.length === 0" class="text-muted small">No recent activity.</div>
+
+  <div *ngFor="let it of list" class="p-2 mb-2 rounded d-flex gap-2 align-items-start"
+       [ngClass]="borderClass(it.actionCode)">
+    <!-- Icon circle (optional) -->
+    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center"
+         style="width: 28px; height: 28px;">
+      <i class="bi" [ngClass]="icon(it.actionCode)"></i>
+    </div>
+
+    <!-- Message + timestamp -->
+    <div class="flex-grow-1">
+      <div class="small">{{ it.message }}</div>
+      <div class="text-muted small">{{ it.createdAt | relativeTime }}</div>
+    </div>
+  </div>
+</div>

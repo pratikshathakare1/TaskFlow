@@ -1,0 +1,78 @@
+<nav class="navbar navbar-expand-lg tf-topbar">
+  <div class="container d-flex align-items-center">
+
+    <!-- LEFT: Brand -->
+    <a
+      class="navbar-brand fw-semibold text-white"
+      href="javascript:void(0)"
+      (click)="goHome()"
+    >
+      TaskFlow
+    </a>
+
+    <!-- CENTER: Admin links (ONLY for admins) -->
+    <ul
+      class="navbar-nav mx-4"
+      *ngIf="auth.isAdmin()"
+    >
+      <li class="nav-item">
+        <a
+          class="nav-link text-white"
+          routerLink="/dashboard"
+          routerLinkActive="active"
+        >
+          Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a
+          class="nav-link text-white"
+          routerLink="/admin/teams"
+          routerLinkActive="active"
+        >
+          Teams
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a
+          class="nav-link text-white"
+          routerLink="/admin/settings"
+          routerLinkActive="active"
+        >
+          Admin Settings
+        </a>
+      </li>
+    </ul>
+
+    <!-- RIGHT: User greeting + actions -->
+    <div
+      class="ms-auto d-flex align-items-center gap-3"
+      *ngIf="auth.isAuthenticated"
+    >
+      <span class="text-white-50 small">
+        {{ greeting() }},
+        <span class="text-white fw-semibold">
+          {{ displayName() }}
+        </span>
+      </span>
+
+      <!-- ✅ NEW: User settings (ALL roles) -->
+      <a
+        class="btn btn-sm btn-outline-light"
+        routerLink="/settings"
+      >
+        Settings
+      </a>
+
+      <button
+        class="btn btn-sm btn-danger"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+    </div>
+
+  </div>
+</nav>

@@ -1,0 +1,112 @@
+<div class="row">
+  <div class="col-md-8">
+
+    <h5 class="mb-3">Profile</h5>
+
+    <div *ngIf="error()" class="alert alert-danger">
+      {{ error() }}
+    </div>
+
+    <div *ngIf="success()" class="alert alert-success">
+      Profile updated successfully
+    </div>
+
+    <form (ngSubmit)="save()">
+
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="fullName"
+          name="fullName"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          [(ngModel)]="email"
+          name="email"
+          required
+        />
+        <small class="text-muted">
+          Changing email requires your current password
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Current Password</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="currentPassword"
+          name="currentPassword"
+          placeholder="Required if changing email"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Avatar Colour</label>
+        <input
+          type="color"
+          class="form-control form-control-color"
+          [(ngModel)]="avatarColour"
+          name="avatarColour"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Bio</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          maxlength="200"
+          [(ngModel)]="bio"
+          name="bio"
+        ></textarea>
+        <small class="text-muted">{{ bio.length }} / 200</small>
+      </div>
+
+      <button
+        class="btn btn-primary"
+        type="submit"
+        [disabled]="saving()"
+      >
+        {{ saving() ? 'Saving…' : 'Save Profile' }}
+      </button>
+    </form>
+
+    <!-- 🔥 Danger Zone -->
+    <hr class="my-4">
+
+    <h5 class="text-danger">Danger Zone</h5>
+
+    <div class="border border-danger rounded p-3">
+      <p class="mb-2">
+        Deleting your account is <strong>permanent</strong>.
+        You will be logged out immediately.
+      </p>
+
+      <label class="form-label">
+        Type your email to confirm
+      </label>
+      <input
+        class="form-control mb-2"
+        [(ngModel)]="confirmEmail"
+        name="confirmEmail"
+      />
+
+      <button
+        class="btn btn-danger"
+        (click)="deleteAccount()"
+      >
+        Delete My Account
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,158 @@
+/* =====================================================
+   EQUAL HEIGHT LAYOUT (UNCHANGED)
+===================================================== */
+
+.equal-row {
+  align-items: stretch !important;
+}
+
+.equal-row > [class*="col-"] {
+  display: flex;
+  min-height: 0;
+}
+
+/* =====================================================
+   LEFT COLUMN (UNCHANGED)
+===================================================== */
+
+.left-col {
+  flex-direction: column;
+  min-height: 0;
+}
+
+.left-col > .card {
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   RIGHT COLUMN — TWO PANELS SIDE BY SIDE (UNCHANGED)
+===================================================== */
+
+.right-col {
+  min-height: 0;
+}
+
+/* Wrapper that holds Subtasks + Comments */
+.right-panels {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* Each panel */
+.tf-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Panel header */
+.tf-comments-header {
+  background: linear-gradient(135deg, #f9fafb, #f1f5f9);
+  border-bottom: 1px solid var(--tf-gray-200);
+}
+
+/* Scrollable body */
+.tf-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem;
+}
+
+.tf-panel app-subtasks,
+.tf-panel app-task-comments {
+  display: block;
+  min-height: 0;
+}
+
+/* =====================================================
+   COMMENTS PILL (UNCHANGED)
+===================================================== */
+
+.tf-comments-pill {
+  background: var(--tf-primary);
+  color: #fff;
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 50px;
+  letter-spacing: 0.3px;
+}
+
+/* =====================================================
+   SCROLLBAR — Premium thin style (UNCHANGED)
+===================================================== */
+
+.tf-panel-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tf-panel-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+}
+
+.tf-panel-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* =====================================================
+   ✅ TASK TIMER PANEL (RIGHTMOST) — UPDATED
+===================================================== */
+
+.task-timer-card {
+  position: sticky;
+  top: 24px;                     /* stays visible while scrolling */
+  height: calc(100vh - 120px);   /* fixed usable height */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card body should fill full height */
+.task-timer-card .card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* =====================================================
+   ✅ TIME TRACKING INTERNAL SCROLL SUPPORT
+   (works with time-tracking.component.css)
+===================================================== */
+
+/* Ensure time tracking component fills parent */
+.task-timer-card app-time-tracking {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Allow logs inside time tracker to scroll */
+.task-timer-card .time-log-wrapper {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* =====================================================
+   RESPONSIVE FALLBACK
+===================================================== */
+
+@media (max-width: 1200px) {
+  .task-timer-card {
+    position: static;
+    height: auto;
+    margin-top: 1rem;
+  }
+
+  .task-timer-card .card-body {
+    height: auto;
+  }
+}

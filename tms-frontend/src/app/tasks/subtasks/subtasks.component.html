@@ -1,0 +1,57 @@
+<!-- Progress -->
+<div class="mb-2">
+  <div class="progress" style="height: 6px;">
+    <div class="progress-bar bg-success"
+         [style.width.%]="progressPercent">
+    </div>
+  </div>
+  <small class="text-muted">
+    {{ completedCount }} of {{ subtasks.length }} subtasks complete
+  </small>
+</div>
+
+<!-- Subtask List -->
+<div class="flex-grow-1 overflow-auto mb-2">
+
+  <div *ngFor="let s of subtasks"
+       class="subtask-item d-flex align-items-center justify-content-between p-2 mb-2"
+       [class.completed]="s.isComplete">
+
+    <div class="d-flex align-items-center gap-2">
+      <input type="checkbox"
+             class="form-check-input"
+             [checked]="s.isComplete"
+             (change)="toggle(s)" />
+
+      <span class="subtask-title">
+        {{ s.title }}
+      </span>
+    </div>
+
+    <button type="button"
+            class="btn btn-sm btn-danger"
+            (click)="delete(s.id)">
+      Delete
+    </button>
+  </div>
+
+</div>
+
+<!-- Add Subtask -->
+<div class="d-flex gap-2 mt-2">
+  <input
+    type="text"
+    class="form-control"
+    placeholder="Add a subtask... (press Enter to save)"
+    [(ngModel)]="newTitle"
+    (keyup.enter)="addSubtask()"
+  />
+
+  <!-- ✅ MUST be type=button -->
+  <button
+    type="button"
+    class="btn btn-success"
+    (click)="addSubtask()">
+    +
+  </button>
+</div>

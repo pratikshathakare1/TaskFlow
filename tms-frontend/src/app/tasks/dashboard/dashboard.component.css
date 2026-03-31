@@ -1,0 +1,102 @@
+/* =========================================================
+   STICKY RIGHT COLUMN (unchanged, retained from your code)
+   ========================================================= */
+@media (min-width: 992px) {
+  .tf-sticky-col {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+/* =========================================================
+   DASHBOARD COLUMNS & SCROLL PANES
+   ========================================================= */
+@media (min-width: 992px) {
+  /* Scrollable panes inside both columns */
+  .dash-columns .pane {
+    height: 64vh;                 /* tune between 60–70vh if needed */
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+  }
+
+  /* Keep both cards visually the same height */
+  .dash-columns .card.h-100 {
+    height: 70vh;                 /* includes header + padding */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dash-columns .card.h-100 .card-body {
+    flex: 1 1 auto;
+  }
+}
+
+/* =========================================================
+   SCROLLBAR POLISH (Nice-to-have)
+   ========================================================= */
+.dash-columns .pane::-webkit-scrollbar {
+  width: 8px;
+}
+.dash-columns .pane::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+/* =========================================================
+   TOOLBAR ALIGNMENT FIX (IMPORTANT)
+   Fixes ugly/misaligned buttons you saw
+   ========================================================= */
+
+/* Normalize height & vertical alignment for mixed controls */
+/* ===== DASHBOARD TOOLBAR BUTTON FIX ===== */
+
+.d-flex > .btn,
+.d-flex > .btn-outline-primary,
+.d-flex > .btn-outline-warning,
+.d-flex > .back-to-admin-btn,
+.d-flex > .tf-btn-primary {
+  height: 36px;
+  padding: 0 12px;                 /* horizontal only */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;                  /* ✅ critical fix */
+  white-space: nowrap;
+}
+
+/* Search field alignment */
+.tf-search {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+/* Fix icon alignment inside buttons */
+.btn i {
+  line-height: 1;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* New Task button */
+.tf-btn-primary {
+  font-weight: 500;
+}
+
+/* Prevent Admin button text wrapping */
+.back-to-admin-btn {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SUBTASK PROGRESS BAR (Dashboard cards)
+   ========================================================= */
+.tf-task-card .progress {
+  background-color: #e9ecef;
+}
+
+.tf-task-card .progress-bar {
+  transition: width 0.25s ease-in-out;
+}

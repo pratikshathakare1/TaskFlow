@@ -1,0 +1,122 @@
+<div class="container py-3">
+  <h2 class="h5 fw-bold mb-3">Create Team</h2>
+
+  <!-- Errors / Success -->
+  <div *ngIf="error()" class="alert alert-danger">
+    {{ error() }}
+  </div>
+  <div *ngIf="flash()" class="alert alert-success">
+    {{ flash() }}
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+
+      <!-- Loading users -->
+      <div *ngIf="loadingUsers()" class="alert alert-info">
+        Loading users…
+      </div>
+
+      <form *ngIf="!loadingUsers()">
+
+        <!-- Team name -->
+        <div class="mb-3">
+          <label class="form-label">Team name <span class="text-danger">*</span></label>
+          <input
+  class="form-control"
+  [ngModel]="name()"
+  (ngModelChange)="name.set($event)"
+  [ngModelOptions]="{ standalone: true }"
+  placeholder="e.g. Web Platform"
+/>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea
+  class="form-control"
+  rows="2"
+  [ngModel]="description()"
+  (ngModelChange)="description.set($event)"
+  [ngModelOptions]="{ standalone: true }"
+  placeholder="Optional"
+></textarea>
+        </div>
+
+        <div class="row g-3">
+
+          <!-- Manager -->
+          <div class="col-md-6">
+            <label class="form-label">Manager</label>
+            <select
+  class="form-select"
+  [ngModel]="managerId()"
+  (ngModelChange)="managerId.set($event)"
+  [ngModelOptions]="{ standalone: true }"
+>
+  <option [ngValue]="null">— None —</option>
+  <option *ngFor="let u of managers()" [ngValue]="u.id">
+    {{ u.fullName }} ({{ u.email }})
+  </option>
+</select>
+          </div>
+
+          <!-- Lead -->
+          <div class="col-md-6">
+            <label class="form-label">Team Lead</label>
+            <select
+  class="form-select"
+  [ngModel]="leadId()"
+  (ngModelChange)="leadId.set($event)"
+  [ngModelOptions]="{ standalone: true }"
+>
+  <option [ngValue]="null">— None —</option>
+  <option *ngFor="let u of membersOnly()" [ngValue]="u.id">
+    {{ u.fullName }} ({{ u.email }})
+  </option>
+</select>
+          </div>
+
+        </div>
+
+        <hr class="my-3" />
+
+        <!-- Members -->
+        <div class="mb-3">
+          <label class="form-label">Members</label>
+          <select
+  class="form-select"
+  multiple
+  size="7"
+  [ngModel]="memberIds()"
+  (ngModelChange)="memberIds.set($event)"
+  [ngModelOptions]="{ standalone: true }"
+>
+  <option *ngFor="let u of membersOnly()" [ngValue]="u.id">
+    {{ u.fullName }} ({{ u.email }})
+  </option>
+</select>
+          <div class="form-text">
+            Hold Ctrl / Cmd to select multiple users
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-3 d-flex justify-content-end gap-2">
+          <a routerLink="/admin/teams" class="btn btn-outline-secondary">
+            Cancel
+          </a>
+          <button
+            class="btn btn-primary"
+            [disabled]="saving()"
+            (click)="submit()"
+          >
+            {{ saving() ? 'Creating…' : 'Create Team' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<!-- ROOT: fill height given by parent; children can shrink -->
+<div class="d-flex flex-column h-100 min-h-0">
+
+  <!-- Alerts -->
+  <div class="px-3 pt-3" *ngIf="error()">
+    <div class="alert alert-danger mb-3">{{ error() }}</div>
+  </div>
+  <div class="px-3 pt-3" *ngIf="loading()">
+    <div class="alert alert-info mb-3">Loading comments...</div>
+  </div>
+
+  <!-- Scrollable list (fills remaining space, no side padding so scrollbar is flush) -->
+  <div class="comments-scrollarea" *ngIf="!loading()">
+    <!-- We put padding INSIDE the scroll area with an inner wrapper so the scrollbar stays at the very edge -->
+    <div class="comments-content px-3">
+
+      <div *ngIf="comments().length === 0" class="text-muted small my-3">
+        No comments yet.
+      </div>
+
+      <div *ngFor="let c of comments(); trackBy: trackById" class="comment-item border rounded p-2 mb-2">
+        <!-- Display mode -->
+        <ng-container *ngIf="editingId() !== c.id; else editTpl">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <strong class="small">{{ c.authorName || 'User' }}</strong>
+            <span class="text-muted small">{{ c.createdAt | date:'medium' }}</span>
+          </div>
+          <div class="small">{{ c.content }}</div>
+
+          <div class="mt-2 d-flex gap-2 justify-content-end">
+            <button *ngIf="c.editable" class="btn btn-sm btn-outline-secondary" (click)="beginEdit(c)">Edit</button>
+            <button *ngIf="c.editable" class="btn btn-sm btn-outline-danger" (click)="remove(c)">Delete</button>
+          </div>
+        </ng-container>
+
+        <!-- Edit mode -->
+        <ng-template #editTpl>
+          <div class="mb-2">
+            <textarea [(ngModel)]="editBuffer"
+                      class="form-control"
+                      rows="2"
+                      placeholder="Edit comment..."
+                      style="resize: vertical; max-height: 140px;"></textarea>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-sm btn-outline-secondary" (click)="cancelEdit()">Cancel</button>
+            <button class="btn btn-sm btn-primary" (click)="saveEdit(c)">Save</button>
+          </div>
+        </ng-template>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Composer pinned to the bottom -->
+  <div class="border-top p-3 mt-auto pt-2">
+    <div class="d-flex flex-column gap-2">
+      <textarea [(ngModel)]="newContent"
+                class="form-control"
+                rows="2"
+                placeholder="Write a comment..."
+                style="resize: vertical; max-height: 140px;"></textarea>
+      <div class="d-flex justify-content-end">
+        <button class="btn btn-primary btn-sm"
+                [disabled]="!newContent.trim().length"
+                (click)="add()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>

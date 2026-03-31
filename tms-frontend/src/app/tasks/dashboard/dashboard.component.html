@@ -1,0 +1,222 @@
+<div class="container py-3">
+  <!-- Flash -->
+  <div *ngIf="flash()" class="alert alert-success alert-dismissible fade show" role="alert">
+    {{ flash() }}
+    <button type="button" class="btn-close" aria-label="Close" (click)="clearFlash()"></button>
+  </div>
+
+  <!-- Loading / Error -->
+  <div *ngIf="loading()" class="alert alert-info">Loading tasks...</div>
+  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+
+  <!-- Stats row -->
+  <div class="row g-3 mb-3" *ngIf="!loading()">
+    <div class="col-md-3 col-sm-6">
+      <div class="tf-stat-card">
+        <div class="tf-stat-title">Total Tasks</div>
+        <div class="tf-stat-value">{{ totalCount() }}</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="tf-stat-card tf-stat-todo">
+        <div class="tf-stat-title">To‑Do</div>
+        <div class="tf-stat-value">{{ todoCount() }}</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="tf-stat-card tf-stat-progress">
+        <div class="tf-stat-title">In Progress</div>
+        <div class="tf-stat-value">{{ inProgressCount() }}</div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="tf-stat-card tf-stat-done">
+        <div class="tf-stat-title">Done</div>
+        <div class="tf-stat-value">{{ doneCount() }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Panel -->
+  <div class="mb-3">
+    <app-analytics-panel></app-analytics-panel>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+    <ul class="nav nav-pills tf-tabs">
+      <li class="nav-item">
+        <button class="nav-link" [class.active]="activeTab()==='ALL'" (click)="setTab('ALL')">All Tasks</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" [class.active]="activeTab()==='TODO'" (click)="setTab('TODO')">To‑Do</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" [class.active]="activeTab()==='IN_PROGRESS'" (click)="setTab('IN_PROGRESS')">In Progress</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" [class.active]="activeTab()==='DONE'" (click)="setTab('DONE')">Done</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" [class.active]="activeTab()==='ASSIGNED'" (click)="setTab('ASSIGNED')">Assigned to Me</button>
+      </li>
+    </ul>
+
+    <div class="d-flex align-items-center gap-2 ms-auto">
+      <!-- Back to Admin Panel -->
+      <button *ngIf="isAdmin()"
+              type="button"
+              class="btn btn-outline-secondary back-to-admin-btn"
+              (click)="goBackToAdmin()">
+        ← Back to Admin Panel
+      </button>
+
+      <!-- Show / Hide Analytics -->
+      <button type="button" class="btn btn-outline-primary"
+              (click)="toggleAnalyticsFromDashboard()">
+        <i class="bi bi-graph-up-arrow me-1"></i>
+        {{ analyticsOpen ? 'Hide Analytics' : 'Show Analytics' }}
+      </button>
+
+      <!-- Due Date Alerts -->
+      <button type="button" class="btn btn-outline-warning"
+              (click)="goToDueAlerts()">
+        <i class="bi bi-bell me-1"></i>
+        Due Date Alerts
+      </button>
+
+      <!-- Sort -->
+      <button type="button"
+              class="btn btn-outline-primary"
+              [class.active]="sortByPriority()"
+              (click)="toggleSortByPriority()">
+        Sort by Priority
+      </button>
+
+      <!-- Search -->
+      <input type="text"
+             class="form-control tf-search"
+             placeholder="Search tasks..."
+             (input)="onSearch(($any($event.target)).value)">
+
+      <!-- New Task -->
+      <button class="btn tf-btn-primary"
+              (click)="createTask()">
+        + New Task
+      </button>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="row g-3 dash-columns">
+    <!-- Left: Tasks -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white border-0 fw-semibold">Tasks</div>
+        <div class="card-body p-2">
+          <div class="pane" tabindex="0">
+
+            <div *ngIf="!loading() && filtered().length===0"
+                 class="alert alert-secondary m-2">
+              No tasks found. Try a different filter or create a new one.
+            </div>
+
+            <div class="row g-3" *ngIf="filtered().length>0">
+              <div class="col-xl-6 col-lg-12" *ngFor="let t of filtered()">
+                <div class="card shadow-sm h-100 tf-task-card"
+                     [ngClass]="cardBorderClass(t.status)">
+                  <div class="card-body d-flex flex-column">
+
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                      <h2 class="h6 fw-semibold mb-0">{{ t.title }}</h2>
+                      <div class="d-flex gap-1">
+                        <span [class]="statusBadgeClass(t.status)">
+                          {{ t.status.replace('_',' ') }}
+                        </span>
+                        <span [class]="priorityBadgeClass(t.priority)">
+                          {{ (t.priority || 'MEDIUM') | titlecase }}
+                        </span>
+                        <span *ngIf="aBucket(t) as b"
+                              class="badge"
+                              [ngClass]="{
+                                'text-bg-danger': b==='OVERDUE',
+                                'text-bg-warning text-dark': b==='TODAY',
+                                'text-bg-info text-dark': b==='SOON'
+                              }">
+                          {{ b==='OVERDUE' ? 'Overdue' : (b==='TODAY' ? 'Due Today' : 'Due Soon') }}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p class="text-muted small mb-2" *ngIf="t.description">
+                      {{ t.description }}
+                    </p>
+
+                    <div class="small text-muted mb-2" *ngIf="assignedByText(t) as who">
+                      {{ who }}
+                    </div>
+
+                    <!-- ✅ SUBTASK PROGRESS BAR (ADDED) -->
+                    <div *ngIf="t.subtaskSummary && t.subtaskSummary.total > 0"
+                         class="mb-3">
+                      <small class="text-muted">
+                        {{ t.subtaskSummary.completed }} /
+                        {{ t.subtaskSummary.total }} subtasks done
+                      </small>
+                      <div class="progress" style="height:6px;">
+                        <div class="progress-bar"
+                             [class.bg-success]="t.subtaskSummary.completed === t.subtaskSummary.total"
+                             [style.width.%]="
+                               (t.subtaskSummary.completed / t.subtaskSummary.total) * 100">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                      <span class="small text-muted">
+                        Due: {{ t.dueDate }}
+                      </span>
+
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary"
+                                (click)="editTask(t.id)">Edit</button>
+                        <button class="btn btn-outline-danger"
+                                (click)="deleteTask(t.id)">Delete</button>
+                      </div>
+
+                      <a class="btn btn-primary btn-sm"
+                         [routerLink]="['/tasks', t.id, 'edit']"
+                         fragment="comments">
+                        Comments
+                      </a>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Activity Feed -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white border-0 fw-semibold d-flex justify-content-between align-items-center">
+          <span>Activity Feed</span>
+          <button class="btn btn-sm btn-outline-secondary"
+                  type="button"
+                  (click)="refreshActivity()">Refresh</button>
+        </div>
+        <div class="card-body p-2">
+          <div class="pane" tabindex="0">
+            <app-activity-feed></app-activity-feed>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

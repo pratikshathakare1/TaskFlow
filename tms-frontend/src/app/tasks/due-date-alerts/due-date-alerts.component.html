@@ -1,0 +1,118 @@
+<div class="container-fluid py-3 due-alerts">
+  <!-- Header + Back -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h5 class="m-0 fw-bold">Due Date Alert States — Visual Reference</h5>
+      <div class="text-muted xsmall">All four states shown side by side for design reference</div>
+    </div>
+
+    <!-- ✅ Back button -->
+    <div class="d-flex align-items-center gap-2">
+      <a routerLink="/dashboard" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left-short me-1"></i>
+        Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="loading()" class="alert alert-info">Loading alerts…</div>
+  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+
+  <div class="row g-3" *ngIf="!loading()">
+    <div class="col-xl-3 col-md-6" *ngFor="let col of columns">
+      <div class="state-card" [ngClass]="'state-' + col.key.toLowerCase()">
+        <div class="state-ribbon">{{ col.title }}</div>
+
+        <div class="state-pane">
+          <ng-container [ngSwitch]="col.key">
+
+            <ng-container *ngSwitchCase="'OVERDUE'">
+              <div *ngIf="items().OVERDUE.length === 0" class="empty small text-muted">No overdue tasks</div>
+              <div class="task-tile" *ngFor="let a of items().OVERDUE">
+                <div class="tile-header">
+                  <div class="fw-semibold tile-title">{{ a.title }}</div>
+                  <div class="d-flex gap-1 flex-wrap">
+                    <span [class]="statusBadgeClass(a.status)">{{ a.status.replace('_', ' ') }}</span>
+                    <span [class]="priorityBadgeClass(a.priority)">{{ (a.priority || 'MEDIUM') }}</span>
+                  </div>
+                </div>
+                <div class="tile-accent"></div>
+                <div class="tile-section bg-light-subtle">
+                  <div class="small fw-semibold mb-1">Condition:</div>
+                  <div class="xsmall text-muted">Due date is in the past. Status is not Done.</div>
+                </div>
+                <div class="tile-footer">
+                  <a class="btn btn-sm btn-outline-primary" [routerLink]="['/tasks', a.id, 'edit']">Open</a>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'TODAY'">
+              <div *ngIf="items().TODAY.length === 0" class="empty small text-muted">Nothing due today</div>
+              <div class="task-tile" *ngFor="let a of items().TODAY">
+                <div class="tile-header">
+                  <div class="fw-semibold tile-title">{{ a.title }}</div>
+                  <div class="d-flex gap-1 flex-wrap">
+                    <span [class]="statusBadgeClass(a.status)">{{ a.status.replace('_', ' ') }}</span>
+                    <span [class]="priorityBadgeClass(a.priority)">{{ (a.priority || 'MEDIUM') }}</span>
+                  </div>
+                </div>
+                <div class="tile-accent"></div>
+                <div class="tile-section bg-warning-subtle">
+                  <div class="small fw-semibold mb-1">Condition:</div>
+                  <div class="xsmall text-muted">Due date is today. Status is not Done.</div>
+                </div>
+                <div class="tile-footer">
+                  <a class="btn btn-sm btn-outline-primary" [routerLink]="['/tasks', a.id, 'edit']">Open</a>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'SOON'">
+              <div *ngIf="items().SOON.length === 0" class="empty small text-muted">No upcoming tasks</div>
+              <div class="task-tile" *ngFor="let a of items().SOON">
+                <div class="tile-header">
+                  <div class="fw-semibold tile-title">{{ a.title }}</div>
+                  <div class="d-flex gap-1 flex-wrap">
+                    <span [class]="statusBadgeClass(a.status)">{{ a.status.replace('_', ' ') }}</span>
+                    <span [class]="priorityBadgeClass(a.priority)">{{ (a.priority || 'MEDIUM') }}</span>
+                  </div>
+                </div>
+                <div class="tile-accent"></div>
+                <div class="tile-section bg-info-subtle">
+                  <div class="small fw-semibold mb-1">Condition:</div>
+                  <div class="xsmall text-muted">Due date is in the near future. Status is not Done.</div>
+                </div>
+                <div class="tile-footer">
+                  <a class="btn btn-sm btn-outline-primary" [routerLink]="['/tasks', a.id, 'edit']">Open</a>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'DONE'">
+              <div *ngIf="items().DONE.length === 0" class="empty small text-muted">No completed tasks</div>
+              <div class="task-tile" *ngFor="let a of items().DONE">
+                <div class="tile-header">
+                  <div class="fw-semibold tile-title">{{ a.title }}</div>
+                  <div class="d-flex gap-1 flex-wrap">
+                    <span [class]="statusBadgeClass(a.status)">Done</span>
+                    <span [class]="priorityBadgeClass(a.priority)">{{ (a.priority || 'MEDIUM') }}</span>
+                  </div>
+                </div>
+                <div class="tile-accent"></div>
+                <div class="tile-section bg-success-subtle">
+                  <div class="small fw-semibold mb-1">Condition:</div>
+                  <div class="xsmall text-muted">Status is Done (regardless of due date).</div>
+                </div>
+                <div class="tile-footer">
+                  <a class="btn btn-sm btn-outline-primary" [routerLink]="['/tasks', a.id, 'edit']">Open</a>
+                </div>
+              </div>
+            </ng-container>
+
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

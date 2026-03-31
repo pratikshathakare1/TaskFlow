@@ -1,0 +1,76 @@
+<div class="row">
+  <div class="col-md-8">
+
+    <h5 class="mb-3">Notifications</h5>
+
+    <p class="text-muted mb-4">
+      Choose which events should trigger in‑app notifications.
+      Changes are saved automatically.
+    </p>
+
+    <div class="form-check form-switch mb-3">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="notifyAssigned()"
+        (change)="notifyAssigned.set(!notifyAssigned()); toggle()"
+      />
+      <label class="form-check-label">
+        Task assigned to me
+      </label>
+    </div>
+
+    <div class="form-check form-switch mb-3">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="notifyComment()"
+        (change)="notifyComment.set(!notifyComment()); toggle()"
+      />
+      <label class="form-check-label">
+        Comment on my task
+      </label>
+    </div>
+
+    <div class="form-check form-switch mb-3">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="notifySubtask()"
+        (change)="notifySubtask.set(!notifySubtask()); toggle()"
+      />
+      <label class="form-check-label">
+        Subtask completed
+      </label>
+    </div>
+
+    <div class="form-check form-switch mb-3">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="notifyOverdue()"
+        (change)="notifyOverdue.set(!notifyOverdue()); toggle()"
+      />
+      <label class="form-check-label">
+        Task overdue
+      </label>
+    </div>
+
+    <div class="form-check form-switch mb-3">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="notifyTeam()"
+        (change)="notifyTeam.set(!notifyTeam()); toggle()"
+      />
+      <label class="form-check-label">
+        Team updates
+      </label>
+    </div>
+
+    <div *ngIf="saving()" class="text-muted mt-3">
+      Saving preferences…
+    </div>
+
+  </div>
+</div>

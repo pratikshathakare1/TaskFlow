@@ -1,0 +1,50 @@
+<div class="container mt-4">
+
+  <h2 class="mb-3">Settings</h2>
+
+  <!-- ✅ Top horizontal tabs -->
+  <ul class="nav nav-tabs mb-4">
+    <li class="nav-item" *ngFor="let tab of tabs">
+      <button
+        class="nav-link"
+        [class.active]="activeTab === tab.key"
+        *ngIf="canShow(tab.key)"
+        (click)="selectTab(tab.key)"
+      >
+        {{ tab.label }}
+      </button>
+    </li>
+  </ul>
+
+  <!-- ✅ Tab Content -->
+  <div class="card">
+    <div class="card-body">
+
+      <ng-container [ngSwitch]="activeTab">
+
+        <div *ngSwitchCase="'profile'">
+          <app-profile-settings />
+        </div>
+
+        <div *ngSwitchCase="'security'">
+          <app-security-settings />
+        </div>
+
+        <div *ngSwitchCase="'theme'">
+          <app-theme-settings />
+        </div>
+
+        <div *ngSwitchCase="'notifications'">
+          <app-notification-settings />
+        </div>
+
+        <div *ngSwitchCase="'team'">
+          <app-team-settings />
+        </div>
+
+      </ng-container>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,202 @@
+<div class="container-fluid py-4">
+  <div class="row gx-4">
+
+    <!-- ==================================================
+         ORIGINAL CONTENT (UNCHANGED INTERNALLY)
+         This entire block is identical to your original HTML
+         ================================================== -->
+    <div class="col-12 col-xl-9">
+
+      <div class="container py-4">
+        <!-- Force equal-height columns -->
+        <div class="row g-3 align-items-stretch equal-row">
+
+          <!-- LEFT -->
+          <div #leftCol class="col-12 col-lg-8 d-flex flex-column left-col">
+
+            <!-- Edit form card -->
+            <div class="card shadow-sm mb-3">
+              <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h1 class="h5 fw-bold mb-0">Edit Task</h1>
+                  <a class="btn btn-outline-secondary btn-sm" routerLink="/dashboard">Back</a>
+                </div>
+
+                <div *ngIf="loading()" class="alert alert-info">Loading task...</div>
+                <div *ngIf="serverError()" class="alert alert-danger">
+                  {{ serverError() }}
+                </div>
+
+                <form [formGroup]="form" (ngSubmit)="save()" *ngIf="!loading()">
+
+                  <!-- TITLE -->
+                  <div class="mb-3">
+                    <label class="form-label">Title <span class="text-danger">*</span></label>
+                    <input class="form-control" formControlName="title" placeholder="Task title">
+                    <div class="text-danger small"
+                      *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
+                      Title is required.
+                    </div>
+                  </div>
+
+                  <!-- DESCRIPTION -->
+                  <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" rows="3" formControlName="description"></textarea>
+                  </div>
+
+                  <!-- DUE DATE + STATUS -->
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Due Date <span class="text-danger">*</span></label>
+                      <input type="date" class="form-control" formControlName="dueDate">
+                      <div class="text-danger small"
+                        *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('required')">
+                        Due date is required.
+                      </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Status <span class="text-danger">*</span></label>
+                      <select class="form-select" formControlName="status">
+                        <option *ngFor="let s of statusOptions" [value]="s">
+                          {{ s.replace('_',' ') }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- PRIORITY -->
+                  <div class="mb-3">
+                    <label class="form-label">Priority</label>
+                    <select class="form-select" formControlName="priority">
+                      <option [ngValue]="TaskPriority.HIGH">High</option>
+                      <option [ngValue]="TaskPriority.MEDIUM">Medium</option>
+                      <option [ngValue]="TaskPriority.LOW">Low</option>
+                    </select>
+                  </div>
+
+                  <!-- ATTACHMENTS -->
+                  <div class="mb-3" *ngIf="existingAttachments.length">
+                    <label class="form-label">Attachments</label>
+
+                    <ul class="list-group">
+                      <li class="list-group-item d-flex justify-content-between align-items-center"
+                        *ngFor="let att of existingAttachments">
+                        <span class="text-truncate">{{ att.originalFilename }}</span>
+
+                        <div class="btn-group btn-group-sm">
+                          <button type="button" class="btn btn-outline-primary" (click)="downloadAttachment(att)">
+                            Download
+                          </button>
+                          <button type="button" class="btn btn-outline-danger" (click)="removeExistingAttachment(att)">
+                            Remove
+                          </button>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">
+                      Add Attachments <span class="text-muted">(max 5 total)</span>
+                    </label>
+
+                    <input type="file" multiple class="form-control" (change)="onFilesSelected($event)"
+                      [disabled]="existingAttachments.length + selectedFiles.length >= MAX_FILES">
+
+                    <div class="mt-2">
+                      <span *ngFor="let file of selectedFiles; let i=index" class="badge bg-light text-dark me-2 mb-1">
+                        {{ file.name }}
+                        <button type="button" class="btn-close btn-close-sm ms-1" (click)="removeSelectedFile(i)">
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- ACTIONS -->
+                  <div class="d-flex gap-2">
+                    <button [disabled]="submitting()" type="submit" class="btn btn-primary">
+                      {{ submitting() ? 'Saving...' : 'Save Changes' }}
+                    </button>
+
+                    <button [disabled]="submitting()" type="button" class="btn btn-outline-danger" (click)="delete()">
+                      Delete
+                    </button>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+
+            <!-- Assignees card -->
+            <div class="card shadow-sm">
+              <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-2">Assignees</h2>
+
+                <div class="text-muted small mb-3">
+                  Assigned by: <strong>{{ ownerName || '—' }}</strong>
+                </div>
+
+                <app-task-assign [taskId]="taskId"></app-task-assign>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT -->
+          <div class="col-12 col-lg-4 d-flex right-col">
+            <div #rightCard class="right-panels d-flex gap-3">
+
+              <!-- SUBTASKS PANEL -->
+              <div class="card tf-panel shadow-sm d-flex flex-column">
+                <div class="tf-comments-header px-3 py-2">
+                  <h2 class="h6 fw-bold mb-0">
+                    Subtasks ({{ subtaskCount }})
+                  </h2>
+                </div>
+
+                <div class="tf-panel-body">
+                  <app-subtasks [taskId]="taskId" (countChange)="subtaskCount = $event">
+                  </app-subtasks>
+                </div>
+              </div>
+
+              <!-- COMMENTS PANEL -->
+              <div class="card tf-panel shadow-sm d-flex flex-column">
+                <div class="tf-comments-header px-3 py-2 d-flex justify-content-between">
+                  <h2 class="h6 fw-bold mb-0">Comments</h2>
+                  <span class="tf-comments-pill">Task Discussion</span>
+                </div>
+
+                <div class="tf-panel-body">
+                  <app-task-comments [taskId]="taskId"></app-task-comments>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================================================
+         NEW: TASK TIMER PANEL (RIGHT SIDE)
+         ================================================== -->
+    <div class="col-12 col-xl-3">
+      <div class="card shadow-sm task-timer-card">
+        <div class="card-body p-3">
+          <h6 class="fw-bold mb-2">Task Timer</h6>
+
+          <!-- Placeholder for now -->
+          <app-time-tracking [taskId]="taskId" [hidden]="loading()">
+          </app-time-tracking>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div>
+  <div *ngIf="error()" class="alert alert-danger py-2">{{ error() }}</div>
+
+  <!-- Current assignees -->
+  <div class="mb-3">
+    <div class="d-flex align-items-center justify-content-between">
+      <h3 class="h6 fw-bold mb-2">Assignees</h3>
+      <span *ngIf="loading()" class="text-muted small">Loading...</span>
+    </div>
+
+    <div *ngIf="assignees().length === 0" class="text-muted small">No assignees yet.</div>
+    <ul class="list-group">
+      <li *ngFor="let a of assignees()" class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ a.fullName && a.fullName.trim() ? a.fullName : a.email }}</strong>
+          <span class="text-muted small"> • {{ a.email }}</span>
+        </div>
+        <button *ngIf="a.id !== currentUser.id" type="button" class="btn btn-outline-danger btn-sm" (click)="remove(a)">
+          Remove
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Search & select -->
+  <div class="mb-2 d-flex align-items-center justify-content-between">
+    <h3 class="h6 fw-bold mb-0">Assign to</h3>
+  </div>
+
+  <input
+    type="text"
+    class="form-control mb-2"
+    placeholder="Search by email..."
+    [ngModel]="searchTerm()"
+    (ngModelChange)="onSearchChange($event)"
+    (keyup.enter)="onAdd()"
+  />
+
+  <div *ngIf="results().length > 0" class="list-group mb-2">
+    <button
+      *ngFor="let u of results()"
+      type="button"
+      class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+      (click)="toggleSelect(u)"
+      [class.active]="selectedIds().has(u.id)"
+    >
+      <span>
+        <strong>{{ u.fullName && u.fullName.trim() ? u.fullName : u.email }}</strong>
+        <span class="text-muted small"> • {{ u.email }}</span>
+      </span>
+      <span class="badge rounded-pill bg-primary" *ngIf="selectedIds().has(u.id)">Selected</span>
+    </button>
+  </div>
+
+  <!-- IMPORTANT:
+       1) type="button" ensures it doesn't submit any parent form.
+       2) Click will assign selected users OR the typed email (if no selection).
+  -->
+  <button
+    type="button"
+    class="btn btn-primary btn-sm"
+    (click)="onAdd()"
+    [disabled]="selectedIds().size === 0 && !searchTerm().trim()"
+  >
+    Add
+  </button>
+</div>

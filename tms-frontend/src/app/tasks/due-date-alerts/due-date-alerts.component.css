@@ -1,0 +1,91 @@
+.due-alerts h5 { letter-spacing: .2px; }
+.xsmall { font-size: .8rem; }
+
+.state-card {
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  overflow: hidden;
+  border: 1px solid #eef2f7;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.state-ribbon {
+  padding: 8px 12px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+/* Column ribbon colors */
+.state-overdue  .state-ribbon { background: #ef4444; }
+.state-today    .state-ribbon { background: #f59e0b; }
+.state-soon     .state-ribbon { background: #3b82f6; }
+.state-done     .state-ribbon { background: #22c55e; }
+
+.state-pane {
+  padding: 12px;
+  max-height: 64vh;
+  overflow: auto;
+}
+
+.task-tile {
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #eaeef4;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  position: relative;
+}
+
+/* Left accents */
+.state-overdue  .task-tile { border-left: 8px solid #ef4444; }
+.state-today    .task-tile { border-left: 8px solid #f59e0b; }
+.state-soon     .task-tile { border-left: 8px solid #3b82f6; }
+.state-done     .task-tile { border-left: 8px solid #22c55e; }
+
+.tile-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 4px 12px;
+}
+.tile-title { line-height: 1.2; }
+
+.tile-accent {
+  height: 8px;
+  margin: 0 12px 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,.02));
+}
+
+.state-overdue  .tile-accent { background: linear-gradient(90deg, #fecaca, #fee2e2); }
+.state-today    .tile-accent { background: linear-gradient(90deg, #fde68a, #fef3c7); }
+.state-soon     .tile-accent { background: linear-gradient(90deg, #bfdbfe, #dbeafe); }
+.state-done     .tile-accent { background: linear-gradient(90deg, #bbf7d0, #dcfce7); }
+
+.tile-section {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed #e5e7eb;
+  margin: 0 12px 10px 12px;
+  background: #f9fafb;
+}
+
+.tile-footer {
+  padding: 10px 12px 12px 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Thin scrollbars */
+.state-pane::-webkit-scrollbar { width: 8px; }
+.state-pane::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.2);
+  border-radius: 8px;
+}

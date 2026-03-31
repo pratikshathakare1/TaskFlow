@@ -1,0 +1,72 @@
+<div class="row">
+  <div class="col-md-8">
+
+    <h5 class="mb-3">Security</h5>
+
+    <div *ngIf="error()" class="alert alert-danger">
+      {{ error() }}
+    </div>
+
+    <div *ngIf="success()" class="alert alert-success">
+      Password changed successfully
+    </div>
+
+    <!-- 🔒 Change Password -->
+    <form (ngSubmit)="changePassword()">
+
+      <div class="mb-3">
+        <label class="form-label">Current Password</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="currentPassword"
+          name="currentPassword"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">New Password</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="newPassword"
+          name="newPassword"
+          required
+        />
+        <small class="text-muted">
+          Must be at least 8 characters
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirm New Password</label>
+        <input
+          type="password"
+          class="form-control"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          required
+        />
+      </div>
+
+      <button
+        class="btn btn-primary"
+        type="submit"
+        [disabled]="saving()"
+      >
+        {{ saving() ? 'Updating…' : 'Change Password' }}
+      </button>
+    </form>
+
+    <!-- 🛡 Sessions (future-ready section) -->
+    <hr class="my-4">
+
+    <h5 class="mb-2">Sessions</h5>
+    <p class="text-muted">
+      Session management will be available soon.
+      You’ll be able to view active sessions and revoke them individually.
+    </p>
+
+  </div>
+</div>

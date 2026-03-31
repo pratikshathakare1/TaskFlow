@@ -1,0 +1,34 @@
+/* Stats strip */
+.tf-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 12px; }
+.tf-stat { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+.tf-stat__label { color: #6b7280; font-size: 13px; }
+.tf-stat__value { font-size: 22px; font-weight: 800; }
+
+/* Team cards */
+.tf-team {
+  position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+  padding: 12px; box-shadow: 0 1px 1px rgba(0,0,0,.02);
+}
+.tf-team__accent {
+  position: absolute; inset: 0 auto auto 0; height: 4px; width: 100%; border-radius: 10px 10px 0 0;
+  background: linear-gradient(90deg, #0ea5e9, #6366f1, #8b5cf6);
+}
+.tf-team__head { margin-top: 8px; margin-bottom: 6px; }
+.tf-team__chips { display: flex; gap: 6px; margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 13px; background: #f1f5f9; }
+
+.tf-team__footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tf-team__footer .left .btn { margin-right: 6px; }
+
+/* Detail section */
+.tf-detail .role-badge {
+  padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  background: #eef2ff; color: #3730a3;
+}
+.tf-detail .role-badge.manager { background: #dbeafe; color: #1d4ed8; }
+.tf-detail .role-badge.lead    { background: #ede9fe; color: #6d28d9; }
+.tf-detail .role-badge.member  { background: #ecfeff; color: #155e75; }
+
+@media (max-width: 992px) {
+  .tf-stats { grid-template-columns: 1fr; }
+}

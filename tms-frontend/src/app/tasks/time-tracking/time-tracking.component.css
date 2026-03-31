@@ -1,0 +1,65 @@
+.tracker-header {
+  background: #1f3b5c;
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.tracker-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.tracker-time {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+.tracker-sub {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+/* ================= FIXED HEIGHT + SCROLL ================= */
+
+/* Overall time tracking card behavior */
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Wrapper that holds logs */
+.time-log-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+/* ✅ Scrollable logs area */
+.time-log-scroll {
+  max-height: 220px;        /* adjust as you like */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  padding: 6px;
+}
+
+/* Optional: nicer scrollbar (WebKit browsers) */
+.time-log-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.time-log-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+}
+
+.time-log-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

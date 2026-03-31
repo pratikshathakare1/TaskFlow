@@ -1,0 +1,101 @@
+<div class="container-fluid p-0">
+  <div class="row g-0">
+
+    <!-- Left branding panel (visible ≥ lg) -->
+    <div class="col-lg-5 d-none d-lg-flex tf-panel-left min-vh-100">
+      <div class="tf-brand">
+        <div class="tf-brand-title">TaskFlow</div>
+        <div class="tf-brand-sub">Join thousands of teams<br/>building better workflows.</div>
+      </div>
+    </div>
+
+    <!-- Right: registration card (always visible) -->
+    <div class="col-lg-7 d-flex justify-content-center align-items-center min-vh-100">
+      <div style="width:100%; max-width: 480px;">
+        <div class="tf-card p-3 p-md-4">
+
+          <!-- Heading -->
+          <div class="text-center mb-3">
+            <h1 class="h4 fw-bold mb-1">Create your Account</h1>
+            <div class="tf-help tf-subtitle">It’s free and only takes a minute</div>
+          </div>
+
+          <!-- Global server error -->
+          <div *ngIf="serverError()" class="tf-error mb-3">
+            {{ serverError() }}
+          </div>
+
+          <!-- Form -->
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+            <!-- Full name -->
+            <div class="mb-3">
+              <label class="tf-label d-block mb-1">FULL NAME</label>
+              <input class="form-control" formControlName="fullName" placeholder="Alex Johnson">
+              <div class="tf-error mt-2" *ngIf="form.get('fullName')?.touched && form.get('fullName')?.hasError('required')">
+                Full name is required.
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="tf-label d-block mb-1">EMAIL ADDRESS</label>
+              <input class="form-control" formControlName="email" placeholder="you@example.com">
+              <div class="tf-error mt-2" *ngIf="form.get('email')?.touched && (form.get('email')?.hasError('required') || form.get('email')?.hasError('email'))">
+                Please enter a valid email address.
+              </div>
+            </div>
+
+            <!-- Password + strength -->
+            <div class="mb-3">
+              <label class="tf-label d-block mb-1">PASSWORD</label>
+              <input type="password" class="form-control" formControlName="password" placeholder="Min. 8 characters" (input)="onPasswordInput()">
+
+              <div class="d-flex align-items-center mt-1">
+                <div class="tf-help">Min. 8 characters</div>
+                <div class="ms-2 tf-help">Password strength:</div>
+                <div class="ms-2 tf-strength" style="width: 140px;">
+                  <span [class.on-1]="strength>=1"></span>
+                  <span [class.on-2]="strength>=2"></span>
+                  <span [class.on-3]="strength>=3"></span>
+                  <span [class.on-4]="strength>=4"></span>
+                  <span [class.on-5]="strength>=5"></span>
+                </div>
+                <div class="ms-2 tf-strength-label"
+                     [ngClass]="{'tf-strength-good': strength>=4, 'tf-strength-med': strength==3, 'tf-strength-weak': strength<=2}">
+                  {{ strengthLabel }}
+                </div>
+              </div>
+
+              <div class="tf-error mt-2" *ngIf="form.get('password')?.touched && form.get('password')?.hasError('minlength')">
+                Password must be at least 8 characters.
+              </div>
+            </div>
+
+            <!-- Confirm password -->
+            <div class="mb-4">
+              <label class="tf-label d-block mb-1">CONFIRM PASSWORD</label>
+              <input type="password" class="form-control" formControlName="confirmPassword" placeholder="Re-enter password">
+              <div class="tf-error mt-2" *ngIf="form.errors?.['mismatch'] && form.get('confirmPassword')?.touched">
+                Passwords do not match. Please try again.
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button [disabled]="submitting()" type="submit" class="btn tf-btn-primary w-100">
+              {{ submitting() ? 'Creating...' : 'Create Account' }}
+            </button>
+
+            <!-- Footer -->
+            <div class="text-center mt-3">
+              <span class="tf-help">Already have an account?</span>
+              <a routerLink="/login" class="ms-1 fw-semibold text-decoration-none">Sign in here</a>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

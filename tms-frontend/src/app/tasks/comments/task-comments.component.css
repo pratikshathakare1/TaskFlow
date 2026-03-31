@@ -1,0 +1,54 @@
+/* =====================================================
+   Comments Component — PANEL-SAFE VERSION
+===================================================== */
+
+/* Host must participate in panel flex sizing */
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Scroll area fills remaining space INSIDE the panel */
+.comments-scrollarea {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+
+  /* scrollbar at panel edge */
+  padding-right: 0;
+  margin-right: 0;
+}
+
+/* Inner content padding */
+.comments-content {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Individual comment card */
+.comment-item {
+  background: #fff;
+}
+
+/* =====================================================
+   REMOVE panel-breaking legacy overrides
+===================================================== */
+
+/*
+ ❌ These caused the panel to grow indefinitely.
+ ❌ They MUST NOT exist in a multi-panel layout.
+*/
+
+/*
+.comments-sticky,
+.comments-scroll {
+  position: static !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.comments-card {
+  height: auto !important;
+}
+*/

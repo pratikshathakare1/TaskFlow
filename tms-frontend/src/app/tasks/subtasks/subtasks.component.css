@@ -1,0 +1,19 @@
+.subtask-item {
+  border-radius: 8px;
+  border: 1px solid #d1fae5;
+  background: #ecfdf5;
+}
+
+.subtask-item.completed {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+
+.subtask-item.completed .subtask-title {
+  text-decoration: line-through;
+  color: #15803d;
+}
+
+.subtask-title {
+  font-size: 0.9rem;
+}

@@ -1,0 +1,83 @@
+<!-- Outer card -->
+<div *ngIf="expanded()" class="ap-card card border-0 shadow-sm">
+
+  <!-- Heading -->
+  <div class="ap-heading px-3 py-2">
+    <div class="small text-white-50">Dashboard</div>
+    <div class="h6 m-0 text-white">Dashboard Analytics</div>
+  </div>
+
+  <!-- KPI row -->
+  <div class="row g-3 p-3 pb-2">
+    <div class="col-6 col-md-3">
+      <div class="kpi card border rounded-3 shadow-sm">
+        <div class="kpi-accent bg-primary"></div>
+        <div class="kpi-body">
+          <div class="kpi-value">{{ data()?.completionRate ?? 0 }}%</div>
+          <div class="kpi-label">Completion Rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="kpi card border rounded-3 shadow-sm">
+        <div class="kpi-accent bg-danger"></div>
+        <div class="kpi-body">
+          <div class="kpi-value">{{ data()?.overdueCount ?? 0 }}</div>
+          <div class="kpi-label">Overdue Tasks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="kpi card border rounded-3 shadow-sm">
+        <div class="kpi-accent bg-warning"></div>
+        <div class="kpi-body">
+          <!-- switch to data()?.dueTodayCount when you add it backend-side -->
+          <div class="kpi-value">0</div>
+          <div class="kpi-label">Due Today</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="kpi card border rounded-3 shadow-sm">
+        <div class="kpi-accent bg-success"></div>
+        <div class="kpi-body">
+          <div class="kpi-value">{{ data()?.tasksThisWeek ?? 0 }}</div>
+          <div class="kpi-label">This Week</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts row -->
+  <div class="row g-3 p-3 pt-1">
+    <div class="col-md-6">
+      <div class="chart-card card border rounded-3 shadow-sm h-100">
+        <div class="chart-header">Task Status Breakdown</div>
+        <div class="chart-body">
+          <!-- ✅ ADD THIS REF: -->
+          <canvas #statusCanvas id="statusChart" height="260"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="chart-card card border rounded-3 shadow-sm h-100">
+        <div class="chart-header">Tasks by Priority</div>
+        <div class="chart-body">
+          <!-- ✅ ADD THIS REF: -->
+          <canvas #priorityCanvas id="priorityChart" height="260"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- States -->
+  <div *ngIf="loading()" class="px-3 pb-3 text-muted small">Loading…</div>
+  <div *ngIf="error()" class="px-3 pb-3 alert alert-danger py-2">{{ error() }}</div>
+  <div *ngIf="!loading() && !error() && (data()?.totalTasks ?? 0) === 0" class="px-3 pb-3 text-muted">
+    No data yet — create your first task to see analytics!
+  </div>
+</div>

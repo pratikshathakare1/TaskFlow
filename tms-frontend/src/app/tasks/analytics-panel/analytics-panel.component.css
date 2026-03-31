@@ -1,0 +1,50 @@
+:host { display: block; }
+
+/* Panel shell */
+.ap-card { border-radius: 12px; overflow: hidden; }
+
+/* Heading gradient */
+.ap-heading {
+  background: linear-gradient(135deg, #1f6feb, #8250df);
+}
+
+/* KPI tiles */
+.kpi { border-color: #e5e7eb; }
+.kpi-accent { height: 6px; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+.kpi-body { padding: 12px 14px; }
+.kpi-value { font-weight: 700; font-size: 1.6rem; line-height: 1.2; color: #111827; }
+.kpi-label { font-size: .85rem; color: #6b7280; }
+
+/* Charts */
+.chart-card { border-color: #e5e7eb; }
+.chart-header { padding: 10px 14px; font-weight: 600; color: #111827; background: #fff; border-bottom: 1px solid #eef2f7; }
+/* .chart-body { padding: 12px 12px 18px 12px; } */
+
+/* Let doughnut be square by aspectRatio; keep bar chart at fixed height */
+.chart-body canvas { width: 100% !important; }       /* height controlled per chart below */
+/* #statusChart   { height: auto !important; }          doughnut derives square height */
+/* #priorityChart { height: 260px !important; }         bar stays tall */
+
+.chart-body {
+  padding: 12px 12px 18px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🎯 Doughnut should fit inside a fixed height and stay square */
+#statusChart {
+  width: 100% !important;
+  max-height: 230px !important;   /* You can tune (200–260px works best) */
+  aspect-ratio: 1 / 1 !important; /* Force a square — perfect circle */
+}
+
+/* Bar chart remains as before */
+#priorityChart {
+  width: 100% !important;
+  height: 260px !important;
+}
+/* Responsive helpers */
+@media (max-width: 576px) {
+  .kpi-value { font-size: 1.3rem; }
+}

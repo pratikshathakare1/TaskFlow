@@ -1,0 +1,44 @@
+<div class="container py-3" *ngIf="!loading(); else loadingTpl">
+  <button class="btn btn-outline-secondary mb-2" (click)="back()">← Back</button>
+
+  <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+
+  <div class="card" *ngIf="team() as t">
+    <div class="card-body">
+      <h2 class="h5 fw-bold mb-1">{{ t.name }}</h2>
+      <p class="text-muted" *ngIf="t.description">{{ t.description }}</p>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <h6 class="fw-semibold">Manager</h6>
+          <div *ngIf="membersBy('MANAGER').length; else noneM">
+            <div *ngFor="let m of membersBy('MANAGER')">{{ m.fullName }} <span class="text-muted">({{ m.email }})</span></div>
+          </div>
+          <ng-template #noneM><span class="text-muted small">—</span></ng-template>
+        </div>
+
+        <div class="col-md-4">
+          <h6 class="fw-semibold">Team Lead</h6>
+          <div *ngIf="membersBy('LEAD').length; else noneL">
+            <div *ngFor="let m of membersBy('LEAD')">{{ m.fullName }} <span class="text-muted">({{ m.email }})</span></div>
+          </div>
+          <ng-template #noneL><span class="text-muted small">—</span></ng-template>
+        </div>
+
+        <div class="col-md-4">
+          <h6 class="fw-semibold">Members</h6>
+          <div *ngIf="membersBy('MEMBER').length; else noneMem">
+            <div *ngFor="let m of membersBy('MEMBER')">{{ m.fullName }} <span class="text-muted">({{ m.email }})</span></div>
+          </div>
+          <ng-template #noneMem><span class="text-muted small">—</span></ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="container py-3">
+    <div class="alert alert-info">Loading team…</div>
+  </div>
+</ng-template>
